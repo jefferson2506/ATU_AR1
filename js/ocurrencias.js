@@ -1,17 +1,17 @@
 const STORAGE_KEY = "atuCovNombre";
 let tipoReporteActual = "trafico";
+let tipoPersonalActual = "recaudo";
 let presenciaPersonal = null;
-let presenciaRecaudo = null;
 
 function cargarCovNombre(){
   const nombre = localStorage.getItem(STORAGE_KEY);
   const input = document.getElementById("cov");
-  const inputPresencia = document.getElementById("cov-presencia");
-  const inputRecaudo = document.getElementById("cov-recaudo");
+  const inputPersonal = document.getElementById("cov-personal");
+  const inputRepOcurrencia = document.getElementById("cov-rep-ocurrencia");
   const label = document.getElementById("covNameLabel");
   if(input){ input.value = nombre || ""; }
-  if(inputPresencia){ inputPresencia.value = nombre || ""; }
-  if(inputRecaudo){ inputRecaudo.value = nombre || ""; }
+  if(inputPersonal){ inputPersonal.value = nombre || ""; }
+  if(inputRepOcurrencia){ inputRepOcurrencia.value = nombre || ""; }
   if(label){ label.innerText = nombre ? nombre : "Sin registrar"; }
 }
 
@@ -53,40 +53,65 @@ function getHoraAhora(){
   return `${pad(hoy.getHours())}:${pad(hoy.getMinutes())}hrs.`;
 }
 
+function getHoraConMeridiano(){
+  const hoy = new Date();
+  const hora = hoy.getHours();
+  return `${pad(hora % 12 || 12)}:${pad(hoy.getMinutes())}${hora >= 12 ? "PM" : "AM"}`;
+}
+
 function cambiarTipo(tipo){
   tipoReporteActual = tipo;
   presenciaPersonal = null;
   
-  const btnTrafico = document.querySelectorAll(".type-switch button")[0];
-  const btnPresencia = document.querySelectorAll(".type-switch button")[1];
-  const btnRecaudo = document.querySelectorAll(".type-switch button")[2];
+  const btnTrafico = document.getElementById("btn-tipo-trafico");
+  const btnPersonal = document.getElementById("btn-tipo-personal");
+  const btnRepOcurrencia = document.getElementById("btn-tipo-rep-ocurrencia");
   const seccionTrafico = document.getElementById("seccion-trafico");
-  const seccionPresencia = document.getElementById("seccion-presencia");
-  const seccionRecaudo = document.getElementById("seccion-recaudo");
+  const seccionPersonal = document.getElementById("seccion-personal");
+  const seccionRepOcurrencia = document.getElementById("seccion-rep-ocurrencia");
   
-  // Resetear todos los botones
-  btnTrafico.classList.remove("activo");
-  btnPresencia.classList.remove("activo");
-  btnRecaudo.classList.remove("activo");
-  
-  // Ocultar todas las secciones
-  seccionTrafico.classList.add("seccion-oculta");
-  seccionPresencia.classList.add("seccion-oculta");
-  seccionRecaudo.classList.add("seccion-oculta");
+  btnTrafico.classList.toggle("activo", tipo === "trafico");
+  btnPersonal.classList.toggle("activo", tipo === "personal");
+  btnRepOcurrencia.classList.toggle("activo", tipo === "rep-ocurrencia");
+  seccionTrafico.classList.toggle("seccion-oculta", tipo !== "trafico");
+  seccionPersonal.classList.toggle("seccion-oculta", tipo !== "personal");
+  seccionRepOcurrencia.classList.toggle("seccion-oculta", tipo !== "rep-ocurrencia");
+  document.getElementById("telegramBtn").disabled = true;
+  document.getElementById("btn-si").style.background = "#4caf50";
+  document.getElementById("btn-no").style.background = "#2b2b2b";
+  document.getElementById("presencia-estado").innerText = "Selecciona una opción";
   
   if(tipo === "trafico"){
-    btnTrafico.classList.add("activo");
-    seccionTrafico.classList.remove("seccion-oculta");
     generarReporte();
-  } else if(tipo === "presencia"){
-    btnPresencia.classList.add("activo");
-    seccionPresencia.classList.remove("seccion-oculta");
+  } else if(tipo === "personal"){
     document.getElementById("resultado").innerText = "Selecciona si hay presencia o no";
-  } else if(tipo === "recaudo"){
-    btnRecaudo.classList.add("activo");
-    seccionRecaudo.classList.remove("seccion-oculta");
-    document.getElementById("resultado").innerText = "Selecciona si hay presencia o no";
+    document.getElementById("presencia-estado").innerText = "Selecciona una opción";
+  } else if(tipo === "rep-ocurrencia"){
+    document.getElementById("resultado").innerText = "Completa los datos y genera el reporte";
+    document.getElementById("estadoTexto").innerText = "Listo para generar";
   }
+}
+
+function cambiarTipoUbicacionRep(tipo){
+  const esParadero = tipo === "paradero";
+  document.getElementById("paradero-rep-grupo").classList.toggle("seccion-oculta", !esParadero);
+  document.getElementById("punto-rep-grupo").classList.toggle("seccion-oculta", esParadero);
+  document.getElementById("telegramBtn").disabled = true;
+  document.getElementById("resultado").innerText = "Completa los datos y genera el reporte";
+}
+
+function cambiarTipoPersonal(tipo){
+  tipoPersonalActual = tipo;
+  presenciaPersonal = null;
+
+  const nombrePersonal = tipo === "recaudo" ? "Recaudo" : "Despacho";
+  document.getElementById("personal-pregunta").innerText =
+    `¿Presencia de Personal de ${nombrePersonal}?`;
+  document.getElementById("presencia-estado").innerText = "Selecciona una opción";
+  document.getElementById("btn-si").style.background = "#4caf50";
+  document.getElementById("btn-no").style.background = "#2b2b2b";
+  document.getElementById("resultado").innerText = "Selecciona si hay presencia o no";
+  document.getElementById("telegramBtn").disabled = true;
 }
 
 function cambiarPresencia(hay){
@@ -94,25 +119,6 @@ function cambiarPresencia(hay){
   const btnSi = document.getElementById("btn-si");
   const btnNo = document.getElementById("btn-no");
   const estado = document.getElementById("presencia-estado");
-  
-  if(hay){
-    btnSi.style.background = "#4caf50";
-    btnNo.style.background = "#2b2b2b";
-    estado.innerText = "✅ Presencia SÍ registrada";
-  } else {
-    btnSi.style.background = "#2b2b2b";
-    btnNo.style.background = "#f44336";
-    estado.innerText = "❌ Sin presencia de personal";
-  }
-  
-  generarReporte();
-}
-
-function cambiarRecaudo(hay){
-  presenciaRecaudo = hay;
-  const btnSi = document.getElementById("btn-recaudo-si");
-  const btnNo = document.getElementById("btn-recaudo-no");
-  const estado = document.getElementById("recaudo-estado");
   
   if(hay){
     btnSi.style.background = "#4caf50";
@@ -135,10 +141,10 @@ function actualizar(){
 function generarReporte(){
   if(tipoReporteActual === "trafico"){
     generarReporteTrafico();
-  } else if(tipoReporteActual === "presencia"){
-    generarReportePresencia();
-  } else if(tipoReporteActual === "recaudo"){
-    generarReporteRecaudo();
+  } else if(tipoReporteActual === "personal"){
+    generarReportePersonal();
+  } else if(tipoReporteActual === "rep-ocurrencia"){
+    generarReporteRepOcurrencia();
   }
 }
 
@@ -168,27 +174,39 @@ Se informa para conocimiento.
 SE ADJUNTAN EVIDENCIAS:`;
 
   document.getElementById("resultado").innerText = reporte;
+  document.getElementById("telegramBtn").disabled = false;
   document.getElementById("estadoTexto").innerText = "Reporte listo para copiar";
 }
 
-function generarReportePresencia(){
+function generarReportePersonal(){
   if(presenciaPersonal === null){
     document.getElementById("resultado").innerText = "Selecciona si hay presencia o no";
+    document.getElementById("telegramBtn").disabled = true;
     return;
   }
 
-  const cov = document.getElementById("cov-presencia").value.trim() || localStorage.getItem(STORAGE_KEY) || "—";
-  const paradero = document.getElementById("paradero-presencia").value.trim() || "Canaval y Moreyra";
-  const sentido = document.getElementById("sentido-presencia").value;
+  const cov = document.getElementById("cov-personal").value.trim() || localStorage.getItem(STORAGE_KEY) || "—";
+  const paradero = document.getElementById("paradero-personal").value;
+  const sentido = document.getElementById("sentido-personal").value;
   const fecha = getFechaHoy();
   const hora = getHoraAhora();
 
-  let mensaje = presenciaPersonal 
-    ? "Para informar a la hora, que SI CONTAMOS CON PRESENCIA DE PERSONAL DE DESPACHO DE CONSORCIO en Paradero Canaval y Moreyra " + sentido + "."
-    : "Para informar a la hora, que NO CONTAMOS CON PRESENCIA DE PERSONAL DE DESPACHO DE CONSORCIO en Paradero Canaval y Moreyra " + sentido + ".";
+  let mensaje;
+  let cierre;
+
+  if(tipoPersonalActual === "despacho"){
+    mensaje = presenciaPersonal
+      ? `Para informar a la hora, que SI CONTAMOS CON PRESENCIA DE PERSONAL DE DESPACHO DE CONSORCIO en Paradero ${paradero} ${sentido}.`
+      : `Para informar a la hora, que NO CONTAMOS CON PRESENCIA DE PERSONAL DE DESPACHO DE CONSORCIO en Paradero ${paradero} ${sentido}.`;
+    cierre = "Se hace de conocimiento.";
+  } else {
+    mensaje = presenciaPersonal
+      ? "Para informar que se visualiza la presencia de personal de recaudo en el paradero en mención, para atención a los usuarios con el servicio de recargas y venta de tarjetas Lima Pass."
+      : "Para informar que NO se visualiza la presencia de personal de recaudo en el paradero en mención, afectando la atención a los usuarios con el servicio de recargas y venta de tarjetas Lima Pass.";
+    cierre = "Se informa para conocimiento.";
+  }
 
   const reporte = `🚥 OCURRENCIA CCSJL - Z4 TM
-
 👮🏻‍♂️ COV: ${cov}
 🚏 PARADERO: ${paradero}
 🔁 SENTIDO: ${sentido}
@@ -198,52 +216,66 @@ function generarReportePresencia(){
 📝 SUCESO:
 ${mensaje}
 
-Se hace de conocimiento.
+${cierre}
 
 SE ADJUNTAN EVIDENCIAS:`;
 
   document.getElementById("resultado").innerText = reporte;
+  document.getElementById("telegramBtn").disabled = false;
   document.getElementById("estadoTexto").innerText = "Reporte listo para copiar";
 }
 
-function generarReporteRecaudo(){
-  if(presenciaRecaudo === null){
-    document.getElementById("resultado").innerText = "Selecciona si hay presencia o no";
+function generarReporteRepOcurrencia(){
+  const cov = document.getElementById("cov-rep-ocurrencia").value.trim() || localStorage.getItem(STORAGE_KEY) || "—";
+  const tipoUbicacion = document.getElementById("tipo-ubicacion-rep").value;
+  const paradero = document.getElementById("paradero-rep").value;
+  const punto = document.getElementById("punto-rep").value.trim();
+  const sentido = document.getElementById("sentido-rep").value;
+  const suceso = document.getElementById("suceso-rep").value.trim();
+
+  if(!suceso){
+    document.getElementById("resultado").innerText = "Escribe la descripción del suceso.";
+    document.getElementById("estadoTexto").innerText = "Falta la descripción del suceso";
+    document.getElementById("telegramBtn").disabled = true;
     return;
   }
 
-  const cov = document.getElementById("cov-recaudo").value.trim() || localStorage.getItem(STORAGE_KEY) || "—";
-  const paradero = document.getElementById("paradero-recaudo").value.trim() || "Canaval y Moreyra";
-  const sentido = document.getElementById("sentido-recaudo").value;
-  const fecha = getFechaHoy();
-  const hora = getHoraAhora();
+  if(tipoUbicacion === "punto" && !punto){
+    document.getElementById("resultado").innerText = "Escribe el punto del reporte.";
+    document.getElementById("estadoTexto").innerText = "Falta indicar el punto";
+    document.getElementById("telegramBtn").disabled = true;
+    return;
+  }
 
-  let mensaje = presenciaRecaudo 
-    ? "Para informar que se visualiza la presencia de personal de recaudo en el paradero en mención, para atención a los usuarios con el servicio de recargas y venta de tarjetas Lima Pass."
-    : "Para informar que NO se visualiza la presencia de personal de recaudo en el paradero en mención, afectando la atención a los usuarios con el servicio de recargas y venta de tarjetas Lima Pass.";
-
+  const ubicacion = tipoUbicacion === "punto"
+    ? `📍 PUNTO: ${punto}`
+    : `🚏 PARADERO: ${paradero}`;
   const reporte = `🚥 OCURRENCIA CCSJL - Z4 TM
-
 👮🏻‍♂️ COV: ${cov}
-🚏 PARADERO: ${paradero}
+${ubicacion}
 🔁 SENTIDO: ${sentido}
-📆 FECHA: ${fecha}
-⏰ HORA: ${hora}
+📆 FECHA: ${getFechaHoy()}
+⏰ HORA: ${getHoraConMeridiano()}
 
 📝 SUCESO:
-${mensaje}
-
-Se informa para conocimiento.
+${suceso}
 
 SE ADJUNTAN EVIDENCIAS:`;
 
   document.getElementById("resultado").innerText = reporte;
+  document.getElementById("telegramBtn").disabled = false;
   document.getElementById("estadoTexto").innerText = "Reporte listo para copiar";
 }
 
 function copiarReporte(){
   const texto = document.getElementById("resultado").innerText;
-  if(texto.includes("Selecciona") || texto.includes("Aquí aparecerá")){
+  if(
+    texto.includes("Selecciona") ||
+    texto.includes("Aquí aparecerá") ||
+    texto.startsWith("Completa los datos") ||
+    texto.startsWith("Escribe la descripción") ||
+    texto.startsWith("Escribe el punto")
+  ){
     alert("Por favor genera un reporte primero");
     return;
   }

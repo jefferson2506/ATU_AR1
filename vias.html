@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generador de Reporte de Vía</title>
 <link rel="stylesheet" href="atu.css">
+<link rel="stylesheet" href="css/atu.css">
 <link rel="stylesheet" href="css/vias.css">
 </head>
 <body>
@@ -112,6 +113,7 @@
     <div class="output-head">
       <span>Reporte generado</span>
       <button class="copy-btn" id="copyBtn" onclick="copiarReporte()" disabled>Copiar</button>
+      <button class="telegram-btn" id="telegramBtn" onclick="compartirReporteTelegram('output')" disabled>📨 Telegram</button>
     </div>
     <pre id="output">Presiona "Generar Reporte" para verlo aquí.</pre>
   </div>
@@ -120,8 +122,7 @@
 
 </div>
 
-</body>
-</html>
+<script src="js/telegram.js"></script>
 <script src="js/vias.js"></script>
 </body>
 </html>

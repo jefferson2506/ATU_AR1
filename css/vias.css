@@ -1,11 +1,10 @@
 /* ====================================
    ESTILOS ESPECÍFICOS DE VIAS.HTML
    ==================================== */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
 body {
-  background: #121212 !important;
-  font-family: 'Inter', sans-serif;
+  background: #10151c !important;
+  color: #eef6ff;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .wrap {
@@ -468,4 +467,116 @@ pre#output {
     color: #ffe7bd;
     font-size: 10px;
   }
+}
+
+body {
+  background: #10151c !important;
+  color: #eef6ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.dashboard a {
+  background: #262b33;
+  color: #eaf3ff;
+  border: 1px solid #39414d;
+}
+
+.dashboard a.activo {
+  background: #4169e1;
+  color: #fff;
+  border-color: #86abff;
+  box-shadow: 0 0 0 2px rgba(65, 105, 225, 0.16);
+}
+
+.header h1 {
+  color: #e9f2ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.header h1 span,
+.panel-title {
+  color: #9be7b1;
+}
+
+.panel {
+  background: linear-gradient(180deg, #202733 0%, #141a23 100%);
+  border-color: #333c49;
+  border-radius: 14px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+.panel-title::after {
+  background-color: #344253;
+}
+
+.toggle-row {
+  border-bottom-color: #344253;
+}
+
+.field label,
+.via-name,
+.toggle-label {
+  color: #d5e9ff;
+}
+
+.via-name {
+  background: #151b22;
+  border-left-color: #4169e1;
+}
+
+input[type="text"],
+select {
+  background-color: #111722;
+  border-color: #586479;
+  color: #eef6ff;
+}
+
+.status-select {
+  background-color: #111722;
+  border-color: #586479;
+  color: #eef6ff;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #86abff;
+}
+
+.generate-btn {
+  background: #385df7;
+  border-color: #86abff;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.generate-btn:hover {
+  background: #2e50db;
+  border-color: #99b7ff;
+  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.16);
+}
+
+.copy-btn {
+  background: #262b33;
+  border-color: #39414d;
+  color: #eaf3ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.copy-btn:hover {
+  color: #9be7b1;
+  border-color: #86abff;
+}
+
+pre#output {
+  background: #0c1118;
+  border-color: #35415b;
+  color: #d7dde5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.foot-note,
+.output-head span {
+  color: #9aa4b9;
+  font-family: Arial, Helvetica, sans-serif;
 }

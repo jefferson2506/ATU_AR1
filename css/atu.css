@@ -9,6 +9,33 @@ body {
   min-height: 100vh;
 }
 
+.acciones .telegram-btn {
+  flex: 1;
+  width: auto;
+}
+
+.output-head .telegram-btn {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+button {
+  color: #eef6ff;
+}
+
+.nav-tabs a {
+  background: #262b33;
+  color: #eaf3ff;
+  border: 1px solid #39414d;
+}
+
+.nav-tabs a.activo {
+  background: #385df7;
+  color: #fff;
+  border-color: #86abff;
+}
+
 .dashboard {
   background: transparent;
   gap: 10px;
@@ -52,6 +79,24 @@ body {
   color: #fff;
   border-radius: 10px;
   padding: 8px 12px;
+}
+
+.container {
+  background: linear-gradient(180deg, #202733 0%, #141a23 100%);
+  border: 1px solid #333c49;
+}
+
+.container p {
+  color: #d5e9ff;
+}
+
+.container input,
+.container select,
+.container textarea {
+  background: #111722;
+  color: #eef6ff;
+  border: 1px solid #586479;
+  border-radius: 10px;
 }
 
 h1 {
@@ -378,4 +423,25 @@ h1 {
   .acciones {
     flex-direction: column;
   }
+}
+
+.telegram-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #61bce6;
+  border-radius: 10px;
+  background: #229ed9;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.telegram-btn:hover:not(:disabled) {
+  background: #168ac0;
+}
+
+.telegram-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

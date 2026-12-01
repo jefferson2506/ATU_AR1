@@ -53,7 +53,8 @@ placa.addEventListener("input",function(){
 });
 
 document.getElementById("generar").onclick=function(){
-  const cov=covActual.toUpperCase();
+  document.getElementById("telegramBtn").disabled=true;
+  const cov=covActual;
   const sentido=document.getElementById("sentido").value;
   const placa=document.getElementById("placa").value;
   const ruta=document.getElementById("ruta").value;
@@ -94,6 +95,7 @@ Para informar a la hora que unidad en mención, evade el paradero dejando ${usua
 Se adjuntan evidencias:`;
 
   document.getElementById("resultado").value=texto;
+  document.getElementById("telegramBtn").disabled=false;
 }
 
 document.getElementById("copiar").onclick=function(){

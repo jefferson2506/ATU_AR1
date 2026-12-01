@@ -61,6 +61,7 @@ function actualizarFormulario(){
 function generarReporte(){
   const paraderoValue = document.getElementById('paradero').value;
   const paradero = PARADERO_TEXTOS[paraderoValue] || paraderoValue;
+  const nombreCov = localStorage.getItem('atuCovNombre') || '—';
   const sentido = document.getElementById('sentido').value;
   const via1 = document.getElementById('via1').value;
   const via2 = document.getElementById('via2').value;
@@ -82,7 +83,8 @@ function generarReporte(){
     const recaudoTxt = recaudo ? 'Contamos con personal de recaudo.' : 'No contamos con personal de recaudo.';
 
     reporte =
-`🗳️ REPORTE DE VÍA
+`REPORTE DE VÍA
+👮🏻‍♂️ COV: ${nombreCov}
 🚏 PARADERO: ${paradero}
 🔁 SENTIDO: ${sentido}
 📆 FECHA: ${fecha}
@@ -114,8 +116,8 @@ SE ADJUNTAN EVIDENCIAS:`;
 
     reporte =
 `REPORTE DE VÍA
+👮🏻‍♂️ COV: ${nombreCov}
 🚏 PARADERO: ${paradero}
-👮🏻‍♂️ COV: Ari Hilasaca Jefferson
 🔁 SENTIDO: ${sentido}
 📆 FECHA: ${fecha}
 ⏰ HORA: ${hora} HRS.
@@ -151,6 +153,7 @@ SE ADJUNTAN EVIDENCIAS:`;
 
     reporte =
 `REPORTE DE VÍA
+👮🏻‍♂️ COV: ${nombreCov}
 🚏 PARADERO: ${paradero} 
 🔁 SENTIDO: ${sentido}
 📆 FECHA: ${fecha} 
@@ -159,14 +162,19 @@ SE ADJUNTAN EVIDENCIAS:`;
 🚧 TRÁNSITO:
 Lado A: ${via1} 
 Lado B: ${via2} 
+
 🚦SEMÁFOROS:
 ${semaforosTxt}
+
 👮🏻‍♂APOYO PNP: 
 ${pnpTxt}
+
 👮COV ATU:
 ${covTxt}
+
 👩‍✈️RECAUDO:
 ${recaudoTxt}
+
 SE ADJUNTAN EVIDENCIAS:`;
 
   } else {
@@ -179,7 +187,8 @@ SE ADJUNTAN EVIDENCIAS:`;
     const despachoTxt = despacho ? 'Si se cuenta con personal de Despacho.' : 'No se cuenta con personal de Despacho.';
 
     reporte =
-`🗳️ REPORTE DE VÍA
+`REPORTE DE VÍA
+👮🏻‍♂️ COV: ${nombreCov}
 🚏 PARADERO: ${paradero}
 🔁 SENTIDO: ${sentido}
 📆 FECHA: ${fecha}
@@ -199,9 +208,9 @@ ${semaforosTxt}
 👮🏻‍♂️ APOYO PNP:
 ${pnpTxt}
 
-${recaudoTxt} 
+👮🏻‍♂️ ${recaudoTxt}
 
-${despachoTxt}
+👮🏻‍♂️ ${despachoTxt}
 
 📸 SE ADJUNTAN EVIDENCIAS:`;
   }
@@ -209,6 +218,7 @@ ${despachoTxt}
   document.getElementById('output').textContent = reporte;
   const copyBtn = document.getElementById('copyBtn');
   copyBtn.disabled = false;
+  document.getElementById('telegramBtn').disabled = false;
   document.getElementById('output').scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 

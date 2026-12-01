@@ -46,7 +46,7 @@ function getCorredorActual(){
     const paraderoSelect = document.getElementById("paradero");
     paradero = paraderoSelect ? paraderoSelect.value : paradero;
 
-    if(paradero === "MOQUEGUA" || paradero === "ALCAZAR"){
+    if(paradero === "MOQUEGUA" || paradero === "ALCAZAR" || paradero === "ICA"){
         return "412";
     }
 
@@ -65,7 +65,7 @@ function actualizarCorredor(){
         nota.innerText = "Corredor actual: " + corredor;
     }
 
-    const esCorridorFijo = paradero === "MOQUEGUA" || paradero === "ALCAZAR";
+    const esCorridorFijo = paradero === "MOQUEGUA" || paradero === "ALCAZAR" || paradero === "ICA";
 
     if(tipoBusButtons && corredorFijo412){
         tipoBusButtons.style.display = esCorridorFijo ? "none" : "flex";
@@ -291,10 +291,12 @@ renderCodigo();
 
 let servicio = document.getElementById("servicio").value;
 let espera = document.getElementById("espera").value;
+let nombreCov = localStorage.getItem(STORAGE_KEY) || "—";
 
 let reporte =
 
-`🚏 PARADERO: ${paradero}
+`👮🏻‍♂️ COV: ${nombreCov}
+🚏 PARADERO: ${paradero}
 🚌 CORREDOR: ${getCorredorActual()}
 🔢 SERVICIO: ${servicio}
 📊 CODIGO: ${codigo.toString().padStart(2,"0")}
@@ -307,6 +309,7 @@ let reporte =
 🕰 TIEMPO DE ESPERA: ${espera} Minutos`;
 
 document.getElementById("resultado").value = reporte;
+document.getElementById("telegramBtn").disabled = false;
 
 navigator.clipboard.writeText(reporte);
 
@@ -331,6 +334,7 @@ document.getElementById("pnp").innerText = 0;
 document.getElementById("bomberos").innerText = 0;
 
 document.getElementById("resultado").value = "";
+document.getElementById("telegramBtn").disabled = true;
 document.getElementById("estado").innerHTML =
 "🚌 LISTO PARA EL SIGUIENTE BUS";
 

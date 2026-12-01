@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ocurrencias ATU</title>
 <link rel="stylesheet" href="atu.css">
+<link rel="stylesheet" href="css/atu.css">
 <link rel="stylesheet" href="css/ocurrencias.css">
 </head>
 <body>
@@ -41,9 +42,9 @@
   <div class="card">
     <label><b>Tipo de Reporte</b></label>
     <div class="type-switch">
-      <button class="activo" onclick="cambiarTipo('trafico')">🚥 Tráfico</button>
-      <button onclick="cambiarTipo('presencia')">👮 P. Despacho</button>
-      <button onclick="cambiarTipo('recaudo')">💰 P. Recaudo</button>
+      <button class="activo" id="btn-tipo-trafico" onclick="cambiarTipo('trafico')">🚥 Tráfico</button>
+      <button id="btn-tipo-personal" onclick="cambiarTipo('personal')">👮 Personal</button>
+      <button id="btn-tipo-rep-ocurrencia" onclick="cambiarTipo('rep-ocurrencia')">🚥 REP/OCURRENCIA</button>
     </div>
   </div>
 
@@ -54,7 +55,14 @@
     <div class="grid">
       <div>
         <label>🚏 Paradero</label>
-        <input id="paradero" value="Canaval y Moreyra">
+        <select id="paradero">
+          <option value="CANAVAL Y MOREYRA" selected>Canaval y Moreyra</option>
+          <option value="ALCAZAR">ALCÁZAR</option>
+          <option value="MOQUEGUA">MOQUEGUA</option>
+          <option value="ICA">ICA</option>
+          <option value="TORRE UGARTE">Torre Ugarte</option>
+          <option value="JAVIER PRADO / IQUITOS">Av. Javier Prado / Prolg. Iquitos</option>
+        </select>
       </div>
       <div>
         <label>🔁 Sentido</label>
@@ -73,25 +81,38 @@
     <textarea id="suceso" placeholder="Escribe el detalle de la ocurrencia..."></textarea>
   </div>
 
-  <div id="seccion-presencia" class="card seccion-oculta">
+  <div id="seccion-personal" class="card seccion-oculta">
     <label>👮 COV</label>
-    <input id="cov-presencia" placeholder="Nombre del COV">
+    <input id="cov-personal" placeholder="Nombre del COV">
 
     <div class="grid">
       <div>
         <label>🚏 Paradero</label>
-        <input id="paradero-presencia" value="Canaval y Moreyra">
+        <select id="paradero-personal">
+          <option value="CANAVAL Y MOREYRA" selected>Canaval y Moreyra</option>
+          <option value="ALCAZAR">ALCÁZAR</option>
+          <option value="MOQUEGUA">MOQUEGUA</option>
+          <option value="ICA">ICA</option>
+          <option value="TORRE UGARTE">Torre Ugarte</option>
+          <option value="JAVIER PRADO / IQUITOS">Av. Javier Prado / Prolg. Iquitos</option>
+        </select>
       </div>
       <div>
         <label>🔁 Sentido</label>
-        <select id="sentido-presencia">
+        <select id="sentido-personal">
           <option value="A">A</option>
           <option value="B" selected>B</option>
         </select>
       </div>
     </div>
 
-    <label><b>¿Presencia de Personal de Despacho?</b></label>
+    <label for="tipoPersonal">Tipo de personal</label>
+    <select id="tipoPersonal" onchange="cambiarTipoPersonal(this.value)">
+      <option value="despacho">Personal de Despacho</option>
+      <option value="recaudo" selected>Personal de Recaudo</option>
+    </select>
+
+    <label id="personal-pregunta"><b>¿Presencia de Personal de Recaudo?</b></label>
     <div class="grid">
       <button id="btn-si" class="btn" onclick="cambiarPresencia(true)" style="background:#4caf50;">✅ SÍ HAY</button>
       <button id="btn-no" class="btn" onclick="cambiarPresencia(false)">❌ NO HAY</button>
@@ -99,35 +120,47 @@
     <div id="presencia-estado" style="text-align:center;margin:10px 0;font-size:16px;font-weight:bold;color:#7ec8ff;">Selecciona una opción</div>
   </div>
 
-  <div id="seccion-recaudo" class="card seccion-oculta">
+  <div id="seccion-rep-ocurrencia" class="card seccion-oculta">
     <label>👮 COV</label>
-    <input id="cov-recaudo" placeholder="Nombre del COV">
+    <input id="cov-rep-ocurrencia" placeholder="Nombre del COV">
 
-    <div class="grid">
-      <div>
-        <label>🚏 Paradero</label>
-        <input id="paradero-recaudo" value="Canaval y Moreyra">
-      </div>
-      <div>
-        <label>🔁 Sentido</label>
-        <select id="sentido-recaudo">
-          <option value="A">A</option>
-          <option value="B" selected>B</option>
-        </select>
-      </div>
+    <label for="tipo-ubicacion-rep">Tipo de ubicación</label>
+    <select id="tipo-ubicacion-rep" onchange="cambiarTipoUbicacionRep(this.value)">
+      <option value="paradero" selected>Paradero</option>
+      <option value="punto">Punto</option>
+    </select>
+
+    <div id="paradero-rep-grupo">
+      <label for="paradero-rep">🚏 Paradero</label>
+      <select id="paradero-rep">
+        <option value="CANAVAL Y MOREYRA" selected>Canaval y Moreyra</option>
+        <option value="ALCAZAR">ALCÁZAR</option>
+        <option value="MOQUEGUA">MOQUEGUA</option>
+        <option value="ICA">ICA</option>
+        <option value="TORRE UGARTE">Torre Ugarte</option>
+        <option value="JAVIER PRADO / IQUITOS">Av. Javier Prado / Prolg. Iquitos</option>
+      </select>
     </div>
 
-    <label><b>¿Presencia de Personal de Recaudo?</b></label>
-    <div class="grid">
-      <button id="btn-recaudo-si" class="btn" onclick="cambiarRecaudo(true)" style="background:#4caf50;">✅ SÍ HAY</button>
-      <button id="btn-recaudo-no" class="btn" onclick="cambiarRecaudo(false)">❌ NO HAY</button>
+    <div id="punto-rep-grupo" class="seccion-oculta">
+      <label for="punto-rep">📍 Punto</label>
+      <input id="punto-rep" type="text" placeholder="Escribe el punto">
     </div>
-    <div id="recaudo-estado" style="text-align:center;margin:10px 0;font-size:16px;font-weight:bold;color:#7ec8ff;">Selecciona una opción</div>
+
+    <label for="sentido-rep">🔁 Sentido</label>
+    <select id="sentido-rep">
+      <option value="A">A</option>
+      <option value="B" selected>B</option>
+    </select>
+
+    <label for="suceso-rep">📝 Suceso</label>
+    <textarea id="suceso-rep" placeholder="Escribe la descripción del suceso..."></textarea>
   </div>
 
   <div class="card">
     <button class="btn" onclick="generarReporte()">📋 Generar reporte</button>
     <button class="btn secondary" onclick="copiarReporte()">📋 Copiar reporte</button>
+    <button class="btn telegram-btn" id="telegramBtn" onclick="compartirReporteTelegram('resultado')" disabled>📨 Compartir por Telegram</button>
   </div>
 
   <div class="card">
@@ -135,6 +168,7 @@
     <div class="output" id="resultado">Aquí aparecerá el reporte generado.</div>
   </div>
 
+<script src="js/telegram.js"></script>
 <script src="js/ocurrencias.js"></script>
 </body>
 </html>

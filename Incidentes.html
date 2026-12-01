@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Incidencia CCSJL</title>
 <link rel="stylesheet" href="atu.css">
+<link rel="stylesheet" href="css/atu.css">
 <link rel="stylesheet" href="css/Incidentes.css">
 </head>
 
@@ -97,6 +98,10 @@ Copiar Reporte
 
 </div>
 
+<button id="telegramBtn" class="telegram-btn" type="button" onclick="compartirReporteTelegram('resultado')" disabled>
+📨 Compartir por Telegram
+</button>
+
 <textarea
 id="resultado"
 readonly></textarea>
@@ -105,6 +110,7 @@ readonly></textarea>
 
 </div>
 
+<script src="js/telegram.js"></script>
 <script src="js/Incidentes.js"></script>
 </body>
 </html>

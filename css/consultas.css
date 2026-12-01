@@ -1,0 +1,70 @@
+body.atu-theme {
+  background: #10151c !important;
+  color: #eef6ff !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.atu-theme header h1,
+.atu-theme h2 {
+  color: #e9f2ff !important;
+  font-weight: 800;
+}
+
+.atu-theme header h1.text-info,
+.atu-theme h2.text-info {
+  color: #e9f2ff !important;
+}
+
+.atu-theme main.container {
+  max-width: 760px;
+  background: linear-gradient(180deg, #202733 0%, #141a23 100%) !important;
+  border: 1px solid #333c49 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22) !important;
+}
+
+.atu-theme .card {
+  background: #151b22 !important;
+  color: #d5e9ff !important;
+  border-color: #2a3544 !important;
+  border-radius: 12px;
+}
+
+.atu-theme input,
+.atu-theme select {
+  background-color: #111722 !important;
+  color: #eef6ff !important;
+  border-color: #586479 !important;
+}
+
+.atu-theme input::placeholder {
+  color: #9aa4b9;
+}
+
+.atu-theme input:focus,
+.atu-theme select:focus {
+  border-color: #86abff !important;
+  box-shadow: 0 0 0 0.2rem rgba(65, 105, 225, 0.2) !important;
+}
+
+.atu-theme .btn-info,
+.atu-theme .btn-primary {
+  background: #385df7 !important;
+  border-color: #86abff !important;
+  color: #fff !important;
+}
+
+.atu-theme .btn-info:hover,
+.atu-theme .btn-primary:hover {
+  background: #2e50db !important;
+}
+
+.atu-theme .text-info {
+  color: #9be7b1 !important;
+}
+
+.atu-theme .btn-success {
+  background: #1bbf74 !important;
+  border-color: #9af1bb !important;
+  color: #fff !important;
+}
